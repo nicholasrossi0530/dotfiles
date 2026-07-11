@@ -1,0 +1,29 @@
+add_newline = true
+command_timeout = 1000
+
+[git_branch]
+symbol = " "
+
+[git_status]
+style = "yellow"
+
+[nodejs]
+format = "via [$symbol($version )]($style)"
+
+[golang]
+format = "via [$symbol($version )]($style)"
+
+[dart]
+format = "via [$symbol($version )]($style)"
+
+[docker_context]
+format = "via [$symbol$context]($style) "
+only_with_files = true
+
+[kubernetes]
+disabled = false
+format = 'on [$symbol$context](dimmed cyan) '
+
+[cmd_duration]
+min_time = 2000
+format = "took [$duration](bold yellow) "

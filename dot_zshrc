@@ -1,0 +1,83 @@
+# SCINET
+export ADMIN_CANISTER_ID="be2us-64aaa-aaaaa-qaabq-cai"
+export ELASTIC_SEARCH_CANISTER_ID="br5f7-7uaaa-aaaaa-qaaca-cai"
+export EMAIL_VERIFICATIONS_CANISTER_ID="bkyz2-fmaaa-aaaaa-qaaaq-cai"
+export INQUIRIES_CANISTER_ID="asrmz-lmaaa-aaaaa-qaaeq-cai"
+export IP_NFT_METADATA_V1_CANISTER_ID="a4tbr-q4aaa-aaaaa-qaafq-cai"
+export IP_NFT_V1_CANISTER_ID="a3shf-5eaaa-aaaaa-qaafa-cai"
+export ORGANIZATIONS_CANISTER_ID="bw4dl-smaaa-aaaaa-qaacq-cai"
+export ORGANIZATIONS_INDEX_CANISTER_ID="c5kvi-uuaaa-aaaaa-qaaia-cai"
+export ORGANIZATIONS_TEAMS_CANISTER_ID="b77ix-eeaaa-aaaaa-qaada-cai"
+export PROFILES_INDEX_CANISTER_ID="aax3a-h4aaa-aaaaa-qaahq-cai"
+export PROJECTS_CANISTER_ID="by6od-j4aaa-aaaaa-qaadq-cai"
+export PROJECTS_INDEX_CANISTER_ID="ajuq4-ruaaa-aaaaa-qaaga-cai"
+export PROJECTS_MILESTONES_CANISTER_ID="aovwi-4maaa-aaaaa-qaagq-cai"
+export PROJECTS_ASSETS_CANISTER_ID="c5kvi-uuaaa-aaaaa-qaaia-cai"
+export USERS_CANISTER_ID="ahw5u-keaaa-aaaaa-qaaha-cai"
+export WHITE_LISTS_CANISTER_ID="avqkn-guaaa-aaaaa-qaaea-cai"
+
+# # source /Users/nickrossi/google-cloud-sdk/path.bash.inc
+# # # The next line updates PATH for the Google Cloud SDK.
+# # if [ -f '/Users/nickrossi/google-cloud-sdk/path.bash.inc' ]; then . '/Users/nickrossi/google-cloud-sdk/path.bash.inc'; fi
+
+
+# # # The next line enables shell command completion for gcloud.
+# # if [ -f '/Users/nickrossi/google-cloud-sdk/completion.bash.inc' ]; then . '/Users/nickrossi/google-cloud-sdk/completion.bash.inc'; fi
+    
+# export NODE_OPTIONS="--openssl-legacy-provider"
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+export PATH="/usr/local/opt/erlang@24/bin:$PATH"
+export PATH="/usr/local/opt/openssl@3/bin:$PATH"
+export PATH="/usr/local/opt/openssl@3/bin:$PATH"
+
+# Created by `pipx` on 2023-07-12 16:44:21
+export PATH="$PATH:/Users/nickrossi/Library/Python/3.7/bin"
+
+# Created by `pipx` on 2023-07-12 16:44:24
+export PATH="$PATH:/Users/nickrossi/.local/bin"
+export VOLTA_HOME="$HOME/.volta"
+export PATH="$VOLTA_HOME/bin:$PATH"
+
+export PATH="$HOME/.yarn/bin:$HOME/.config/yarn/global/node_modules/.bin:$PATH"
+export PATH="/Users/rossi/Library/Python/3.9/lib/python/site-packages:$PATH"
+# >>> conda initialize >>>
+# !! Contents within this block are managed by 'conda init' !!
+__conda_setup="$('/Users/rossi/miniconda3/bin/conda' 'shell.zsh' 'hook' 2> /dev/null)"
+if [ $? -eq 0 ]; then
+    eval "$__conda_setup"
+else
+    if [ -f "/Users/rossi/miniconda3/etc/profile.d/conda.sh" ]; then
+        . "/Users/rossi/miniconda3/etc/profile.d/conda.sh"
+    else
+        export PATH="/Users/rossi/miniconda3/bin:$PATH"
+    fi
+fi
+unset __conda_setup
+# <<< conda initialize <<<
+
+
+# Created by `pipx` on 2024-01-16 22:41:24
+export PATH="$PATH:/Users/rossi/.local/bin"
+
+# Added by Antigravity
+export PATH="/Users/rossi/.antigravity/antigravity/bin:$PATH"
+# The following lines have been added by Docker Desktop to enable Docker CLI completions.
+fpath=(/Users/rossi/.docker/completions $fpath)
+autoload -Uz compinit
+compinit
+# End of Docker CLI completions
+
+# fvm-managed Flutter SDK
+export PATH="$HOME/fvm/default/bin:$PATH"
+export PATH="$PATH:$HOME/.pub-cache/bin"
+
+## [Completion]
+## Completion scripts setup. Remove the following line to uninstall
+[[ -f /Users/rossi/.dart-cli-completion/zsh-config.zsh ]] && . /Users/rossi/.dart-cli-completion/zsh-config.zsh || true
+## [/Completion]
+
+export PATH="/Users/rossi/.shorebird/bin:$PATH"
+eval "$(starship init zsh)"
+export PATH="$HOME/.orbstack/bin:$PATH"
