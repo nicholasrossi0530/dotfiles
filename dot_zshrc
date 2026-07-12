@@ -16,47 +16,14 @@ export PROJECTS_ASSETS_CANISTER_ID="c5kvi-uuaaa-aaaaa-qaaia-cai"
 export USERS_CANISTER_ID="ahw5u-keaaa-aaaaa-qaaha-cai"
 export WHITE_LISTS_CANISTER_ID="avqkn-guaaa-aaaaa-qaaea-cai"
 
-# # source /Users/nickrossi/google-cloud-sdk/path.bash.inc
-# # # The next line updates PATH for the Google Cloud SDK.
-# # if [ -f '/Users/nickrossi/google-cloud-sdk/path.bash.inc' ]; then . '/Users/nickrossi/google-cloud-sdk/path.bash.inc'; fi
-
-
-# # # The next line enables shell command completion for gcloud.
-# # if [ -f '/Users/nickrossi/google-cloud-sdk/completion.bash.inc' ]; then . '/Users/nickrossi/google-cloud-sdk/completion.bash.inc'; fi
-    
-# export NODE_OPTIONS="--openssl-legacy-provider"
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
-export PATH="/usr/local/opt/erlang@24/bin:$PATH"
-export PATH="/usr/local/opt/openssl@3/bin:$PATH"
-export PATH="/usr/local/opt/openssl@3/bin:$PATH"
 
-# Created by `pipx` on 2023-07-12 16:44:21
-export PATH="$PATH:/Users/nickrossi/Library/Python/3.7/bin"
-
-# Created by `pipx` on 2023-07-12 16:44:24
-export PATH="$PATH:/Users/nickrossi/.local/bin"
 export VOLTA_HOME="$HOME/.volta"
 export PATH="$VOLTA_HOME/bin:$PATH"
 
 export PATH="$HOME/.yarn/bin:$HOME/.config/yarn/global/node_modules/.bin:$PATH"
-export PATH="/Users/rossi/Library/Python/3.9/lib/python/site-packages:$PATH"
-# >>> conda initialize >>>
-# !! Contents within this block are managed by 'conda init' !!
-__conda_setup="$('/Users/rossi/miniconda3/bin/conda' 'shell.zsh' 'hook' 2> /dev/null)"
-if [ $? -eq 0 ]; then
-    eval "$__conda_setup"
-else
-    if [ -f "/Users/rossi/miniconda3/etc/profile.d/conda.sh" ]; then
-        . "/Users/rossi/miniconda3/etc/profile.d/conda.sh"
-    else
-        export PATH="/Users/rossi/miniconda3/bin:$PATH"
-    fi
-fi
-unset __conda_setup
-# <<< conda initialize <<<
-
 
 # Created by `pipx` on 2024-01-16 22:41:24
 export PATH="$PATH:/Users/rossi/.local/bin"

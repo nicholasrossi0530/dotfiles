@@ -15,15 +15,28 @@ multiplexer, editor config, and installed Homebrew packages.
 | `.tmux.conf` | `~/.tmux.conf` | tmux multiplexer |
 | `settings.json` | `~/Library/Application Support/Code/User/settings.json` | VS Code settings (chezmoi template, see Secrets) |
 | `.Brewfile` | `~/.Brewfile` | Homebrew package manifest (`brew bundle dump --global`) |
+| `git/ignore` | `~/.config/git/ignore` | global gitignore (macOS and editor junk) |
+
+The repo also ships helper files that are not written into your home directory:
+`install.sh` (runtime bootstrap, see below), `macos-defaults.sh` (optional system
+preferences), and `.chezmoiexternal.toml` (auto-clones tmux's plugin manager, tpm, into
+`~/.tmux/plugins/tpm` on apply).
 
 Anything not listed here is intentionally not tracked. VS Code `keybindings.json` is not
 tracked because it does not exist on this machine (no custom keybindings yet).
 
 ## Fresh-Mac bootstrap
 
-On a brand-new Mac, three steps.
+**0. Prerequisite: SSH key for GitHub.** The apply command uses an SSH URL, and private
+keys are never stored in this repo, so generate a fresh key and add it to GitHub first (or
+use the HTTPS apply line instead).
 
-**1. Install Homebrew** (skip if already installed):
+```sh
+ssh-keygen -t ed25519 -C "nrossi0530@gmail.com"
+pbcopy < ~/.ssh/id_ed25519.pub   # paste into GitHub > Settings > SSH and GPG keys
+```
+
+**1. Install Homebrew:**
 
 ```sh
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
@@ -36,27 +49,36 @@ eval "$(/opt/homebrew/bin/brew shellenv)"
 brew install chezmoi
 ```
 
-**3. Pull and apply this repo in one command:**
+**3. Pull and apply this repo** (clones into `~/.local/share/chezmoi`, writes every managed
+file, and clones tpm):
 
 ```sh
 chezmoi init --apply git@github.com:nicholasrossi0530/dotfiles.git
-```
-
-Or over HTTPS if SSH keys are not set up yet:
-
-```sh
+# or, without an SSH key:
 chezmoi init --apply https://github.com/nicholasrossi0530/dotfiles.git
 ```
 
-That clones the repo into `~/.local/share/chezmoi` and writes every managed file to its
-home location. Then restore Homebrew packages:
+**4. Install Homebrew packages:**
 
 ```sh
 brew bundle --global
 ```
 
-New shell, and the environment matches. See "Secrets" below for the one manual step needed
-to populate the VS Code audit token on a new machine.
+**5. Set up the runtimes Homebrew does not manage** (Node via nvm, the npm globals, pyenv
+Python, fvm Flutter, tmux plugins). Idempotent and safe to re-run:
+
+```sh
+~/.local/share/chezmoi/install.sh
+```
+
+**6. (Optional) Apply macOS system preferences** (key repeat, Finder, screenshots, Dock):
+
+```sh
+~/.local/share/chezmoi/macos-defaults.sh
+```
+
+Open a new shell and the environment matches. See "Secrets" below for the one manual step
+to populate the VS Code audit token.
 
 ## Day-to-day use
 
@@ -126,3 +148,10 @@ If a future config file needs a secret, keep it out of the repo with one of:
   path, so a fresh Mac loads it automatically. The original machine also had a stray
   `~/Library/Application Support/com.mitchellh.ghostty/config.ghostty` (with a `.ghostty`
   extension) that Ghostty does not auto-load; it is not tracked here.
+- npm global packages are installed by `install.sh` after Node exists, not by `brew bundle`
+  (a fresh Mac has no Node at bundle time). Node defaults to the current LTS; this machine
+  previously ran Node 16.20.2 (end of life). Pin exact versions at the top of `install.sh`.
+- OrbStack is tracked as `cask "orbstack"` in the Brewfile (it had been installed manually).
+- tmux: tpm is auto-cloned on `chezmoi apply`, and `install.sh` runs its plugin install step.
+- Not captured, install manually if you still use them: Antigravity, Shorebird, and any
+  erlang/openssl toolchains the old Intel `.zshrc` referenced (those PATH lines were removed).

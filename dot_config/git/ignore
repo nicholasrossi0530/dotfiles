@@ -1,0 +1,26 @@
+# Global gitignore. Git uses ~/.config/git/ignore automatically (XDG default),
+# so no core.excludesfile setting is needed.
+
+**/.claude/settings.local.json
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+.Spotlight-V100
+.Trashes
+.fseventsd
+
+# Editors / IDEs
+*.swp
+*.swo
+*~
+.idea/
+*.code-workspace
+
+# Env and secrets that should never be committed anywhere
+.env
+.env.*
+*.pem

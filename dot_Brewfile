@@ -44,6 +44,8 @@ brew "websocat"
 cask "font-jetbrains-mono-nerd-font"
 # Imaging utility to install operating systems to a microSD card
 cask "raspberry-pi-imager"
+# Container and Linux VM runtime (was installed manually; tracked here for reproducibility)
+cask "orbstack"
 vscode "42crunch.vscode-openapi"
 vscode "anthropic.claude-code"
 vscode "bradlc.vscode-tailwindcss"
@@ -75,11 +77,6 @@ vscode "openai.chatgpt"
 vscode "redhat.vscode-yaml"
 vscode "rvest.vs-code-prettier-eslint"
 vscode "wayou.vscode-todo-highlight"
-npm "@lagunagames/abi-compiler"
-npm "corepack"
-npm "ganache-cli"
-npm "ic-mops"
-npm "solhint"
-npm "ts-node"
-npm "vercel"
-npm "yarn"
+# npm global packages are installed by install.sh (see README), AFTER Node is set
+# up via nvm. `brew bundle` cannot install them on a fresh Mac because no Node exists
+# yet at bundle time. The list lives in install.sh.

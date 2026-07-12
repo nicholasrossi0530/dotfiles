@@ -1,0 +1,6 @@
+# External resources cloned by chezmoi on `apply`. Not stored in this repo.
+# tmux plugin manager: .tmux.conf runs it and declares tpm-managed plugins.
+[".tmux/plugins/tpm"]
+    type = "git-repo"
+    url = "https://github.com/tmux-plugins/tpm.git"
+    refreshPeriod = "168h"
