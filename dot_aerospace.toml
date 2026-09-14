@@ -1,7 +1,15 @@
 # ~/.aerospace.toml
 #
-# Tiling window manager for a machine that is three machines:
+# Workspace manager for a machine that is three machines:
 #   dev workstation, Ableton rig, travel laptop.
+#
+# Configured FLOATING BY DEFAULT (changed 2026-09-14). Windows behave exactly
+# like stock macOS: drag them, resize them by the edges, overlap them. What
+# AeroSpace is here for is the six named workspaces, the app auto-routing, and
+# instant workspace switching with no macOS Spaces animation or reordering.
+#
+# Tiling is still one keystroke away when it helps: alt-t tiles the current
+# workspace, alt-f tiles a single window, alt-g floats everything again.
 #
 # Design rule: code and text tile, audio floats. Ableton, Logic, plugin editors
 # and the Rogue Amoeba tools are all given fixed float layout on detection,
@@ -155,45 +163,45 @@ run = ['layout floating', 'move-node-to-workspace 6-media']
 # --- CODE ---
 [[on-window-detected]]
 if.app-id = 'com.mitchellh.ghostty'
-run = 'move-node-to-workspace 1-code'
+run = ['layout floating', 'move-node-to-workspace 1-code']
 
 [[on-window-detected]]
 if.app-id = 'com.microsoft.VSCode'
-run = 'move-node-to-workspace 1-code'
+run = ['layout floating', 'move-node-to-workspace 1-code']
 
 [[on-window-detected]]
 if.app-id = 'com.apple.dt.Xcode'
-run = 'move-node-to-workspace 1-code'
+run = ['layout floating', 'move-node-to-workspace 1-code']
 
 [[on-window-detected]]
 if.app-id = 'com.google.android.studio'
-run = 'move-node-to-workspace 1-code'
+run = ['layout floating', 'move-node-to-workspace 1-code']
 
 [[on-window-detected]]
 if.app-id = 'com.tinyapp.TablePlus'
-run = 'move-node-to-workspace 1-code'
+run = ['layout floating', 'move-node-to-workspace 1-code']
 
 # --- WEB ---
 [[on-window-detected]]
 if.app-id = 'com.google.Chrome'
-run = 'move-node-to-workspace 2-web'
+run = ['layout floating', 'move-node-to-workspace 2-web']
 
 [[on-window-detected]]
 if.app-id = 'org.mozilla.firefox'
-run = 'move-node-to-workspace 2-web'
+run = ['layout floating', 'move-node-to-workspace 2-web']
 
 # --- COMMS ---
 [[on-window-detected]]
 if.app-id = 'com.tinyspeck.slackmacgap'
-run = 'move-node-to-workspace 3-comms'
+run = ['layout floating', 'move-node-to-workspace 3-comms']
 
 [[on-window-detected]]
 if.app-id = 'com.hnc.Discord'
-run = 'move-node-to-workspace 3-comms'
+run = ['layout floating', 'move-node-to-workspace 3-comms']
 
 [[on-window-detected]]
 if.app-id = 'net.whatsapp.WhatsApp'
-run = 'move-node-to-workspace 3-comms'
+run = ['layout floating', 'move-node-to-workspace 3-comms']
 
 [[on-window-detected]]
 if.app-id = 'us.zoom.xos'
@@ -202,24 +210,24 @@ run = ['layout floating', 'move-node-to-workspace 3-comms']
 # --- NOTES / PLANNING ---
 [[on-window-detected]]
 if.app-id = 'md.obsidian'
-run = 'move-node-to-workspace 5-notes'
+run = ['layout floating', 'move-node-to-workspace 5-notes']
 
 [[on-window-detected]]
 if.app-id = 'com.linear'
-run = 'move-node-to-workspace 5-notes'
+run = ['layout floating', 'move-node-to-workspace 5-notes']
 
 [[on-window-detected]]
 if.app-id = 'com.anthropic.claudefordesktop'
-run = 'move-node-to-workspace 5-notes'
+run = ['layout floating', 'move-node-to-workspace 5-notes']
 
 # --- MEDIA ---
 [[on-window-detected]]
 if.app-id = 'com.spotify.client'
-run = 'move-node-to-workspace 6-media'
+run = ['layout floating', 'move-node-to-workspace 6-media']
 
 [[on-window-detected]]
 if.app-id = 'com.firecore.infuse'
-run = 'move-node-to-workspace 6-media'
+run = ['layout floating', 'move-node-to-workspace 6-media']
 
 # --- Small utility windows should never be tiled ---
 [[on-window-detected]]
@@ -236,6 +244,13 @@ run = 'layout floating'
 
 [[on-window-detected]]
 if.app-id = 'com.raycast.macos'
+run = 'layout floating'
+
+# --- CATCH-ALL: float anything not matched above -------------------
+# Floating is the default on this machine. Tiling is opt-in per workspace
+# with alt-t, not something every new window is conscripted into.
+[[on-window-detected]]
+if = 'true'
 run = 'layout floating'
 
 [workspace-to-monitor-force-assignment]
