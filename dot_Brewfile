@@ -5,7 +5,6 @@
 # Ableton Live production rig, and travel laptop.
 
 tap "stripe/stripe-cli"
-tap "nikitabobko/tap"          # aerospace
 tap "felixkratz/formulae"      # sketchybar (needs `brew trust felixkratz/formulae` first)
 
 # ============================================================ shell
@@ -70,7 +69,6 @@ brew "cloudflared"
 brew "websocat"
 
 # ============================================================ window management
-cask "nikitabobko/tap/aerospace"   # tiling WM, config at ~/.aerospace.toml
 cask "jordanbaird-ice"             # menu bar manager
 cask "alt-tab"                     # real window switcher
 cask "linearmouse"                 # per-device pointer settings
@@ -122,6 +120,11 @@ vscode "rvest.vs-code-prettier-eslint"
 vscode "wayou.vscode-todo-highlight"
 
 # Removed 2026-09-14:
+#   aerospace    - tiling was not worth it on a single-display laptop, and in
+#                  floating mode it still broke Mission Control (it parks
+#                  off-workspace windows off-screen, so the three-finger swipe
+#                  view scaled down to include them). Config archived at
+#                  ~/.config/dotfile-backups-2026-09-14/aerospace.toml
 #   openssl@1.1  - EOL since Sept 2023, nothing left on this machine links it
 #   python@3.8   - EOL since Oct 2024, superseded by python@3.12 / python@3.14 / uv
 #   docker.docker, ms-azuretools.vscode-docker - Docker Desktop was replaced by OrbStack

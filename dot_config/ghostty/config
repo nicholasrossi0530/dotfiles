@@ -50,7 +50,10 @@ shell-integration-features = cursor,sudo,title,ssh-env,ssh-terminfo
 
 # Quick terminal: a drop-down shell over whatever app is in front.
 # Invaluable when Ableton is fullscreen and you need one command.
-keybind = global:cmd+grave_accent=toggle_quick_terminal
+# cmd+backtick is left to macOS for "cycle windows in this app".
+# cmd+opt+backtick avoids that, and avoids ctrl+backtick which VS Code
+# uses for its integrated terminal.
+keybind = global:cmd+opt+grave_accent=toggle_quick_terminal
 quick-terminal-position = top
 quick-terminal-screen = mouse
 quick-terminal-animation-duration = 0.12
