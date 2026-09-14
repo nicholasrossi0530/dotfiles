@@ -2,18 +2,33 @@
 font-family = "JetBrainsMono Nerd Font"
 font-size = 14
 theme = Catppuccin Mocha
+font-feature = calt
+font-feature = liga
+font-thicken = true
+adjust-cell-height = 12%
+
+# Cursor
+cursor-style = block
+cursor-style-blink = false
+adjust-cursor-thickness = 2
 
 # macOS essentials
 macos-option-as-alt = left
 macos-non-native-fullscreen = true
 macos-titlebar-style = tabs
+macos-icon = custom-style
+macos-icon-frame = plastic
+macos-icon-ghost-color = #cba6f7
+macos-icon-screen-color = #1e1e2e
 
 # Window
 window-padding-x = 8
 window-padding-y = 8
 window-padding-balance = true
 window-save-state = always
-background-opacity = 1.0
+window-colorspace = display-p3
+background-opacity = 0.96
+background-blur-radius = 24
 
 # Multi-pane dev workflow
 unfocused-split-opacity = 0.85
@@ -27,10 +42,29 @@ copy-on-select = clipboard
 clipboard-trim-trailing-spaces = true
 confirm-close-surface = false
 mouse-hide-while-typing = true
+link-url = true
 
 # Shell integration — push terminfo + env to remote hosts via SSH
 shell-integration = detect
 shell-integration-features = cursor,sudo,title,ssh-env,ssh-terminfo
 
-# Quick terminal — keep the global hotkey for grabbing a shell from another app
-# keybind = global:cmd+grave_accent=toggle_quick_terminal
+# Quick terminal: a drop-down shell over whatever app is in front.
+# Invaluable when Ableton is fullscreen and you need one command.
+keybind = global:cmd+grave_accent=toggle_quick_terminal
+quick-terminal-position = top
+quick-terminal-screen = mouse
+quick-terminal-animation-duration = 0.12
+
+# Splits, sized for a 16in display
+keybind = cmd+d=new_split:right
+keybind = cmd+shift+d=new_split:down
+keybind = cmd+opt+left=goto_split:left
+keybind = cmd+opt+right=goto_split:right
+keybind = cmd+opt+up=goto_split:up
+keybind = cmd+opt+down=goto_split:down
+keybind = cmd+shift+enter=toggle_split_zoom
+keybind = cmd+shift+r=reload_config
+
+# Quality of life
+keybind = cmd+k=clear_screen
+keybind = cmd+shift+c=copy_to_clipboard

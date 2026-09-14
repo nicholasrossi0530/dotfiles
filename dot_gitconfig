@@ -1,8 +1,100 @@
+[user]
+	name = nicholasrossi0530
+	email = nrossi0530@gmail.com
+
+[init]
+	defaultBranch = main
+
+[core]
+	pager = delta
+	editor = code -w
+	# Treat these as binary so diffs stay readable
+	attributesfile = ~/.config/git/attributes
+
+[interactive]
+	diffFilter = delta --color-only
+
+[delta]
+	navigate = true            # n / N to jump between diff hunks
+	line-numbers = true
+	side-by-side = false
+	hyperlinks = true
+	syntax-theme = Catppuccin Mocha
+	file-style = bold yellow
+	file-decoration-style = yellow ul
+
+[merge]
+	conflictstyle = zdiff3     # shows the common ancestor, far easier to resolve
+	tool = vscode
+
+[mergetool "vscode"]
+	cmd = code --wait $MERGED
+
+[diff]
+	colorMoved = default
+	algorithm = histogram
+	renames = copies
+
+[pull]
+	rebase = true
+
+[rebase]
+	autosquash = true
+	autostash = true
+	updateRefs = true
+
+[push]
+	default = current
+	autoSetupRemote = true     # no more "set upstream" dance on a new branch
+	followTags = true
+
+[fetch]
+	prune = true
+	pruneTags = true
+	all = true
+
+[rerere]
+	enabled = true             # remembers how you resolved a conflict last time
+	autoupdate = true
+
+[branch]
+	sort = -committerdate      # most recent branches first
+
+[column]
+	ui = auto
+
+[help]
+	autocorrect = prompt
+
+[commit]
+	verbose = true             # full diff in the commit message editor
+
+[status]
+	showUntrackedFiles = all
+	submoduleSummary = true
+
+[log]
+	date = iso
+
+[alias]
+	st = status -sb
+	co = checkout
+	br = branch
+	ci = commit
+	amend = commit --amend --no-edit
+	undo = reset --soft HEAD~1
+	last = log -1 HEAD --stat
+	graph = log --graph --abbrev-commit --decorate --format=format:'%C(bold blue)%h%C(reset) %C(bold green)(%ar)%C(reset) %C(white)%s%C(reset) %C(dim white)- %an%C(reset)%C(bold yellow)%d%C(reset)' --all
+	# Every branch, newest first, with its upstream tracking state
+	recent = for-each-ref --sort=-committerdate refs/heads/ --format='%(color:bold blue)%(refname:short)%(color:reset) %(color:green)%(committerdate:relative)%(color:reset) %(color:yellow)%(upstream:track)%(color:reset)'
+	# Anything committed locally and not on any remote
+	unpushed = log --branches --not --remotes --oneline
+	# Files that changed most often, a decent proxy for where the risk lives
+	churn = "!git log --all -M -C --name-only --format='format:' | sort | uniq -c | sort -rn | head -25"
+	cleanup = "!git branch --merged main | grep -v -E '^\\*|main|master' | xargs -r git branch -d"
+
 [filter "lfs"]
 	clean = git-lfs clean -- %f
 	smudge = git-lfs smudge -- %f
 	process = git-lfs filter-process
 	required = true
-[user]
-	name = nicholasrossi0530
-	email = nrossi0530@gmail.com

@@ -1,64 +1,107 @@
+# ~/.Brewfile - everything this machine needs, in one file.
+# Restore with:  brew bundle install --global
+#
+# Machine profile: dev workstation (NestJS / Flutter / Go / Python),
+# Ableton Live production rig, and travel laptop.
+
 tap "stripe/stripe-cli"
-# Perceptual video quality assessment based on multi-method fusion
-brew "libvmaf"
-# Generate waveform data and render waveform images from audio files
-brew "audiowaveform"
-# Manage your dotfiles across multiple diverse machines, securely
-brew "chezmoi"
-# Cloudflare Tunnel client (formerly Argo Tunnel)
-brew "cloudflared"
-# Dependency manager for Cocoa projects
-brew "cocoapods"
-# Play, record, convert, and stream select audio and video codecs
-brew "ffmpeg"
-# Manage Flutter SDK versions per project
-brew "fvm"
-# GitHub command-line tool
-brew "gh"
-# Git extension for versioning large files
-brew "git-lfs"
-# Tools and libraries to manipulate images in select formats
-brew "imagemagick"
-# Lightweight and flexible command-line JSON processor
-brew "jq"
-# Port scanning utility for large networks
-brew "nmap"
-# Cryptography and SSL/TLS Toolkit
-brew "openssl@1.1"
-# Execute binaries from Python packages in isolated environments
-brew "pipx"
-# PDF rendering library (based on the xpdf-3.0 code base)
-brew "poppler"
-# Python version management
-brew "pyenv"
-# Interpreted, interactive, object-oriented programming language
-brew "python@3.8"
-# Cross-shell prompt for astronauts
-brew "starship"
-# OCR (Optical Character Recognition) engine
-brew "tesseract"
-# Terminal multiplexer
+tap "nikitabobko/tap"          # aerospace
+tap "felixkratz/formulae"      # sketchybar (needs `brew trust felixkratz/formulae` first)
+
+# ============================================================ shell
+brew "starship"                # prompt
+brew "zsh-autosuggestions"     # ghost-text completion from history
+brew "zsh-syntax-highlighting" # colours commands as you type
+brew "zsh-completions"
+brew "atuin"                   # searchable, syncable shell history (Ctrl-R)
+brew "direnv"                  # per-directory env, used with .envrc
+brew "chezmoi"                 # this dotfile repo
 brew "tmux"
-# Command-line client for WebSockets
+
+# ============================================================ core CLI
+brew "fzf"                     # fuzzy finder, wired into Ctrl-T / Alt-C / Ctrl-R
+brew "zoxide"                  # `cd` that learns; aliased over cd in .zshrc
+brew "eza"                     # ls replacement with git status and icons
+brew "bat"                     # cat with syntax highlighting; also the man pager
+brew "fd"                      # find replacement, respects .gitignore
+brew "ripgrep"                 # grep replacement
+brew "sd"                      # sed replacement with sane regex
+brew "dust"                    # du replacement, sorted tree by size
+brew "btop"                    # top replacement
+brew "jq"                      # JSON
+brew "jless"                   # interactive JSON viewer for big payloads
+brew "yazi"                    # terminal file manager
+brew "tree"
+brew "gum"                     # pretty prompts for shell scripts
+brew "just"                    # command runner, better make for task scripts
+brew "watchexec"               # re-run a command on file change
+brew "hyperfine"               # benchmark CLI commands
+brew "tlrc"                    # tldr pages
+
+# ============================================================ git
+brew "gh"
+brew "git-delta"               # the diff pager wired into ~/.gitconfig
+brew "difftastic"              # structural diff, aliased to `difft`
+brew "git-lfs"
+brew "git-filter-repo"
+brew "lazygit"                 # TUI git, aliased to `lg`
+
+# ============================================================ languages / runtimes
+brew "mise"                    # polyglot version manager (successor to asdf)
+brew "uv"                      # fast Python package + venv manager
+brew "pyenv"                   # legacy Python versions, lazy-loaded in .zshrc
+brew "pipx"
+brew "fvm"                     # Flutter SDK per project
+brew "cocoapods"
+brew "bundletool"
+
+# ============================================================ media / audio
+brew "ffmpeg"
+brew "imagemagick"
+brew "audiowaveform"
+brew "poppler"
+brew "tesseract"
+brew "switchaudio-osx"         # `audio` function in .zshrc switches output device
+brew "blueutil"                # bluetooth from the CLI, for headphone switching
+
+# ============================================================ network / infra
+brew "nmap"
+brew "cloudflared"
 brew "websocat"
-cask "font-jetbrains-mono-nerd-font"
-# Imaging utility to install operating systems to a microSD card
+
+# ============================================================ window management
+cask "nikitabobko/tap/aerospace"   # tiling WM, config at ~/.aerospace.toml
+cask "jordanbaird-ice"             # menu bar manager
+cask "alt-tab"                     # real window switcher
+cask "linearmouse"                 # per-device pointer settings
+# brew "sketchybar"                # custom menu bar. Requires trusting a third-party
+                                   # tap first: brew trust felixkratz/formulae
+# cask "karabiner-elements"        # keyboard remapping. Needs an admin password
+                                   # (driver extension), install by hand.
+
+# ============================================================ apps
+cask "maccy"                       # clipboard history
+cask "shottr"                      # screenshot + annotation
+cask "bruno"                       # API client, replaces Postman
 cask "raspberry-pi-imager"
-# Container and Linux VM runtime (was installed manually; tracked here for reproducibility)
-cask "orbstack"
+cask "orbstack"                    # container + Linux VM runtime (replaced Docker Desktop)
+
+# ============================================================ fonts
+cask "font-jetbrains-mono-nerd-font"
+cask "font-symbols-only-nerd-font"
+
+# ============================================================ VS Code
 vscode "42crunch.vscode-openapi"
 vscode "anthropic.claude-code"
 vscode "bradlc.vscode-tailwindcss"
 vscode "dbaeumer.vscode-eslint"
 vscode "dfinity-foundation.vscode-motoko"
-vscode "docker.docker"
 vscode "eamodio.gitlens"
 vscode "esbenp.prettier-vscode"
 vscode "golang.go"
 vscode "humao.rest-client"
 vscode "juanblanco.solidity"
 vscode "ms-azuretools.vscode-containers"
-vscode "ms-azuretools.vscode-docker"
 vscode "ms-python.debugpy"
 vscode "ms-python.python"
 vscode "ms-python.vscode-pylance"
@@ -77,6 +120,12 @@ vscode "openai.chatgpt"
 vscode "redhat.vscode-yaml"
 vscode "rvest.vs-code-prettier-eslint"
 vscode "wayou.vscode-todo-highlight"
+
+# Removed 2026-09-14:
+#   openssl@1.1  - EOL since Sept 2023, nothing left on this machine links it
+#   python@3.8   - EOL since Oct 2024, superseded by python@3.12 / python@3.14 / uv
+#   docker.docker, ms-azuretools.vscode-docker - Docker Desktop was replaced by OrbStack
+#
 # npm global packages are installed by install.sh (see README), AFTER Node is set
 # up via nvm. `brew bundle` cannot install them on a fresh Mac because no Node exists
 # yet at bundle time. The list lives in install.sh.

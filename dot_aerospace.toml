@@ -1,0 +1,228 @@
+# ~/.aerospace.toml
+#
+# Tiling window manager for a machine that is three machines:
+#   dev workstation, Ableton rig, travel laptop.
+#
+# Design rule: code and text tile, audio floats. Ableton, Logic, plugin editors
+# and the Rogue Amoeba tools are all given fixed float layout on detection,
+# because a tiling manager resizing a plugin window mid-session is the fastest
+# way to lose a take.
+#
+# Escape hatch: alt-shift-space toggles AeroSpace off entirely (native macOS
+# behaviour returns). Use it if a keybinding ever fights Ableton.
+
+after-login-command = []
+after-startup-command = [
+  'exec-and-forget sketchybar --reload 2>/dev/null || true',
+]
+
+start-at-login = true
+enable-normalization-flatten-containers = true
+enable-normalization-opposite-orientation-for-nested-containers = true
+
+accordion-padding = 30
+default-root-container-layout = 'tiles'
+default-root-container-orientation = 'auto'
+
+# Focus follows the mouse only on click, not hover. Hover-focus plus a DAW is
+# a recipe for typing into the wrong window.
+on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
+automatically-unhide-macos-hidden-apps = false
+
+[key-mapping]
+preset = 'qwerty'
+
+# ------------------------------------------------------------------ gaps
+# Slightly generous. Matches the 8px Ghostty window padding.
+[gaps]
+inner.horizontal = 8
+inner.vertical   = 8
+outer.left       = 8
+outer.bottom     = 8
+outer.top        = 8
+outer.right      = 8
+
+# ------------------------------------------------------------------ main bindings
+[mode.main.binding]
+
+# --- focus (vim keys) ---
+alt-h = 'focus left'
+alt-j = 'focus down'
+alt-k = 'focus up'
+alt-l = 'focus right'
+
+# --- move the focused window ---
+alt-shift-h = 'move left'
+alt-shift-j = 'move down'
+alt-shift-k = 'move up'
+alt-shift-l = 'move right'
+
+# --- resize ---
+alt-minus  = 'resize smart -50'
+alt-equal  = 'resize smart +50'
+alt-shift-0 = 'balance-sizes'
+
+# --- layout ---
+alt-slash = 'layout tiles horizontal vertical'   # toggle split direction
+alt-comma = 'layout accordion horizontal vertical'
+alt-f     = 'layout floating tiling'             # float just this window
+alt-shift-f = 'fullscreen'
+
+# --- workspaces (named for what lives there) ---
+alt-1 = 'workspace 1-code'
+alt-2 = 'workspace 2-web'
+alt-3 = 'workspace 3-comms'
+alt-4 = 'workspace 4-music'
+alt-5 = 'workspace 5-notes'
+alt-6 = 'workspace 6-media'
+
+alt-shift-1 = 'move-node-to-workspace 1-code  --focus-follows-window'
+alt-shift-2 = 'move-node-to-workspace 2-web   --focus-follows-window'
+alt-shift-3 = 'move-node-to-workspace 3-comms --focus-follows-window'
+alt-shift-4 = 'move-node-to-workspace 4-music --focus-follows-window'
+alt-shift-5 = 'move-node-to-workspace 5-notes --focus-follows-window'
+alt-shift-6 = 'move-node-to-workspace 6-media --focus-follows-window'
+
+alt-tab = 'workspace-back-and-forth'
+alt-shift-tab = 'move-workspace-to-monitor --wrap-around next'
+
+# --- quick launches (the four apps that are always wanted now) ---
+alt-enter = '''exec-and-forget osascript -e 'tell application "Ghostty" to activate' '''
+alt-b     = '''exec-and-forget osascript -e 'tell application "Google Chrome" to activate' '''
+alt-o     = '''exec-and-forget osascript -e 'tell application "Obsidian" to activate' '''
+alt-a     = '''exec-and-forget osascript -e 'tell application "Ableton Live 12 Suite" to activate' '''
+
+# --- modes ---
+alt-shift-semicolon = 'mode service'
+alt-shift-space = 'enable toggle'    # panic button: hand control back to macOS
+
+# ------------------------------------------------------------------ service mode
+[mode.service.binding]
+esc = ['reload-config', 'mode main']
+r = ['flatten-workspace-tree', 'mode main']      # undo a tangled layout
+f = ['layout floating tiling', 'mode main']
+backspace = ['close-all-windows-but-current', 'mode main']
+s = ['exec-and-forget sketchybar --reload', 'mode main']
+
+# join a window into its neighbour
+alt-shift-h = ['join-with left', 'mode main']
+alt-shift-j = ['join-with down', 'mode main']
+alt-shift-k = ['join-with up', 'mode main']
+alt-shift-l = ['join-with right', 'mode main']
+
+# ==================================================================
+# Window rules. Order matters: the first match wins.
+# ==================================================================
+
+# --- AUDIO: never tile. Ableton, Logic and every plugin host get left alone. ---
+[[on-window-detected]]
+if.app-id = 'com.ableton.live'
+run = ['layout floating', 'move-node-to-workspace 4-music']
+
+[[on-window-detected]]
+if.app-id = 'com.apple.logic10'
+run = ['layout floating', 'move-node-to-workspace 4-music']
+
+[[on-window-detected]]
+if.app-id = 'com.rogueamoeba.Loopback'
+run = 'layout floating'
+
+[[on-window-detected]]
+if.app-id = 'com.rogueamoeba.soundsource'
+run = 'layout floating'
+
+[[on-window-detected]]
+if.app-id = 'com.rogueamoeba.audiohijack'
+run = 'layout floating'
+
+[[on-window-detected]]
+if.app-id = 'com.apple.FinalCut'
+run = ['layout floating', 'move-node-to-workspace 6-media']
+
+# --- CODE ---
+[[on-window-detected]]
+if.app-id = 'com.mitchellh.ghostty'
+run = 'move-node-to-workspace 1-code'
+
+[[on-window-detected]]
+if.app-id = 'com.microsoft.VSCode'
+run = 'move-node-to-workspace 1-code'
+
+[[on-window-detected]]
+if.app-id = 'com.apple.dt.Xcode'
+run = 'move-node-to-workspace 1-code'
+
+[[on-window-detected]]
+if.app-id = 'com.google.android.studio'
+run = 'move-node-to-workspace 1-code'
+
+[[on-window-detected]]
+if.app-id = 'com.tinyapp.TablePlus'
+run = 'move-node-to-workspace 1-code'
+
+# --- WEB ---
+[[on-window-detected]]
+if.app-id = 'com.google.Chrome'
+run = 'move-node-to-workspace 2-web'
+
+[[on-window-detected]]
+if.app-id = 'org.mozilla.firefox'
+run = 'move-node-to-workspace 2-web'
+
+# --- COMMS ---
+[[on-window-detected]]
+if.app-id = 'com.tinyspeck.slackmacgap'
+run = 'move-node-to-workspace 3-comms'
+
+[[on-window-detected]]
+if.app-id = 'com.hnc.Discord'
+run = 'move-node-to-workspace 3-comms'
+
+[[on-window-detected]]
+if.app-id = 'net.whatsapp.WhatsApp'
+run = 'move-node-to-workspace 3-comms'
+
+[[on-window-detected]]
+if.app-id = 'us.zoom.xos'
+run = ['layout floating', 'move-node-to-workspace 3-comms']
+
+# --- NOTES / PLANNING ---
+[[on-window-detected]]
+if.app-id = 'md.obsidian'
+run = 'move-node-to-workspace 5-notes'
+
+[[on-window-detected]]
+if.app-id = 'com.linear'
+run = 'move-node-to-workspace 5-notes'
+
+[[on-window-detected]]
+if.app-id = 'com.anthropic.claudefordesktop'
+run = 'move-node-to-workspace 5-notes'
+
+# --- MEDIA ---
+[[on-window-detected]]
+if.app-id = 'com.spotify.client'
+run = 'move-node-to-workspace 6-media'
+
+[[on-window-detected]]
+if.app-id = 'com.firecore.infuse'
+run = 'move-node-to-workspace 6-media'
+
+# --- Small utility windows should never be tiled ---
+[[on-window-detected]]
+if.app-id = 'com.apple.systempreferences'
+run = 'layout floating'
+
+[[on-window-detected]]
+if.app-id = 'com.apple.ActivityMonitor'
+run = 'layout floating'
+
+[[on-window-detected]]
+if.app-id = 'com.apple.finder'
+run = 'layout floating'
+
+[[on-window-detected]]
+if.app-id = 'com.raycast.macos'
+run = 'layout floating'
+
+[workspace-to-monitor-force-assignment]

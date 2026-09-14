@@ -1,50 +1,241 @@
-# SCINET
-export ADMIN_CANISTER_ID="be2us-64aaa-aaaaa-qaabq-cai"
-export ELASTIC_SEARCH_CANISTER_ID="br5f7-7uaaa-aaaaa-qaaca-cai"
-export EMAIL_VERIFICATIONS_CANISTER_ID="bkyz2-fmaaa-aaaaa-qaaaq-cai"
-export INQUIRIES_CANISTER_ID="asrmz-lmaaa-aaaaa-qaaeq-cai"
-export IP_NFT_METADATA_V1_CANISTER_ID="a4tbr-q4aaa-aaaaa-qaafq-cai"
-export IP_NFT_V1_CANISTER_ID="a3shf-5eaaa-aaaaa-qaafa-cai"
-export ORGANIZATIONS_CANISTER_ID="bw4dl-smaaa-aaaaa-qaacq-cai"
-export ORGANIZATIONS_INDEX_CANISTER_ID="c5kvi-uuaaa-aaaaa-qaaia-cai"
-export ORGANIZATIONS_TEAMS_CANISTER_ID="b77ix-eeaaa-aaaaa-qaada-cai"
-export PROFILES_INDEX_CANISTER_ID="aax3a-h4aaa-aaaaa-qaahq-cai"
-export PROJECTS_CANISTER_ID="by6od-j4aaa-aaaaa-qaadq-cai"
-export PROJECTS_INDEX_CANISTER_ID="ajuq4-ruaaa-aaaaa-qaaga-cai"
-export PROJECTS_MILESTONES_CANISTER_ID="aovwi-4maaa-aaaaa-qaagq-cai"
-export PROJECTS_ASSETS_CANISTER_ID="c5kvi-uuaaa-aaaaa-qaaia-cai"
-export USERS_CANISTER_ID="ahw5u-keaaa-aaaaa-qaaha-cai"
-export WHITE_LISTS_CANISTER_ID="avqkn-guaaa-aaaaa-qaaea-cai"
+# ~/.zshrc  (managed by chezmoi: ~/.local/share/chezmoi/dot_zshrc)
+#
+# Layout: options -> path -> completion -> tools -> aliases -> project hooks.
+# Anything slow is lazy-loaded. Keep this file ordered; appenders add to the bottom
+# and the bottom is sourced last on purpose.
 
-export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+# ---------------------------------------------------------------- history
+HISTFILE=~/.zsh_history
+HISTSIZE=200000
+SAVEHIST=200000
+setopt EXTENDED_HISTORY          # timestamp each entry
+setopt INC_APPEND_HISTORY        # write as you go, not on exit
+setopt SHARE_HISTORY             # live sharing between panes
+setopt HIST_IGNORE_ALL_DUPS
+setopt HIST_IGNORE_SPACE         # leading space keeps a command out of history
+setopt HIST_REDUCE_BLANKS
+setopt HIST_VERIFY
 
-export VOLTA_HOME="$HOME/.volta"
-export PATH="$VOLTA_HOME/bin:$PATH"
+# ---------------------------------------------------------------- shell options
+setopt AUTO_CD                   # `crustlogic-api` instead of `cd crustlogic-api`
+setopt AUTO_PUSHD PUSHD_IGNORE_DUPS PUSHD_SILENT
+setopt INTERACTIVE_COMMENTS
+setopt NO_BEEP
+setopt GLOB_DOTS
+setopt NUMERIC_GLOB_SORT
 
-export PATH="$HOME/.yarn/bin:$HOME/.config/yarn/global/node_modules/.bin:$PATH"
+# ---------------------------------------------------------------- PATH
+# Order matters: earliest wins. Homebrew is set up in .zprofile.
+typeset -U path PATH              # dedupe automatically
+path=(
+  "$HOME/.local/bin"              # pipx
+  "$HOME/fvm/default/bin"         # fvm-managed Flutter
+  "$HOME/.pub-cache/bin"
+  "$HOME/.shorebird/bin"
+  "$HOME/.orbstack/bin"
+  "$HOME/.antigravity/antigravity/bin"
+  "$HOME/.yarn/bin"
+  "$HOME/.config/yarn/global/node_modules/.bin"
+  "$HOME/Library/Android/sdk/platform-tools"
+  $path
+)
 
-# Created by `pipx` on 2024-01-16 22:41:24
-export PATH="$PATH:/Users/rossi/.local/bin"
+export EDITOR="${EDITOR:-code -w}"
+export VISUAL="$EDITOR"
+export PAGER=less
+export LESS='-R -F -X'
 
-# Added by Antigravity
-export PATH="/Users/rossi/.antigravity/antigravity/bin:$PATH"
-# The following lines have been added by Docker Desktop to enable Docker CLI completions.
-fpath=(/Users/rossi/.docker/completions $fpath)
+# ---------------------------------------------------------------- completion
+# compinit is slow. Rebuild the dump at most once a day, otherwise trust it.
+fpath=(
+  /opt/homebrew/share/zsh-completions
+  "$HOME/.docker/completions"
+  $fpath
+)
 autoload -Uz compinit
-compinit
-# End of Docker CLI completions
+_zcompdump="${ZDOTDIR:-$HOME}/.zcompdump"
+if [[ -n "$_zcompdump"(#qN.mh+24) ]]; then
+  compinit -d "$_zcompdump"
+else
+  compinit -C -d "$_zcompdump"
+fi
+unset _zcompdump
 
-# fvm-managed Flutter SDK
-export PATH="$HOME/fvm/default/bin:$PATH"
-export PATH="$PATH:$HOME/.pub-cache/bin"
+zstyle ':completion:*' menu select
+zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}' 'r:|=*' 'l:|=* r:|=*'
+zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
+zstyle ':completion:*' group-name ''
+zstyle ':completion:*:descriptions' format '%F{yellow}%d%f'
+zstyle ':completion:*' use-cache on
+zstyle ':completion:*' cache-path "$HOME/.cache/zsh"
 
+# ---------------------------------------------------------------- node (lazy nvm)
+# Sourcing nvm.sh costs ~400ms on every shell. Defer it until something needs node.
+export NVM_DIR="$HOME/.nvm"
+_load_nvm() {
+  unset -f nvm node npm npx yarn pnpm corepack 2>/dev/null
+  [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
+  [ -s "$NVM_DIR/bash_completion" ] && . "$NVM_DIR/bash_completion"
+}
+for _cmd in nvm node npm npx yarn pnpm corepack; do
+  eval "${_cmd}() { _load_nvm; ${_cmd} \"\$@\"; }"
+done
+unset _cmd
+# Put the default node on PATH immediately so `which node` and editors work
+# without paying for nvm.sh. Falls back silently if the alias is missing.
+if [[ -r "$NVM_DIR/alias/default" ]]; then
+  _nvm_default="$(<"$NVM_DIR/alias/default")"
+  [[ -d "$NVM_DIR/versions/node/v$_nvm_default/bin" ]] && \
+    path=("$NVM_DIR/versions/node/v$_nvm_default/bin" $path)
+  unset _nvm_default
+fi
+
+# ---------------------------------------------------------------- python
+# pyenv is present but only initialised on demand (shims add ~150ms).
+pyenv() { unset -f pyenv; eval "$(command pyenv init - zsh)"; pyenv "$@"; }
+
+# ---------------------------------------------------------------- tools
+eval "$(starship init zsh)"
+eval "$(direnv hook zsh)"
+eval "$(zoxide init zsh --cmd cd)"     # `cd` learns your habits; `cdi` for the picker
+eval "$(atuin init zsh --disable-up-arrow)"   # Ctrl-R is atuin, Up stays vanilla
+eval "$(mise activate zsh)" 2>/dev/null
+
+# fzf: keybindings (Ctrl-T files, Alt-C dirs) and completion
+source <(fzf --zsh) 2>/dev/null
+export FZF_DEFAULT_COMMAND='fd --type f --hidden --follow --exclude .git --exclude node_modules'
+export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+export FZF_ALT_C_COMMAND='fd --type d --hidden --follow --exclude .git --exclude node_modules'
+export FZF_DEFAULT_OPTS="
+  --height 45% --layout=reverse --border=rounded --info=inline
+  --preview-window=right:55%:wrap
+  --color=bg+:#313244,bg:#1e1e2e,spinner:#f5e0dc,hl:#f38ba8
+  --color=fg:#cdd6f4,header:#f38ba8,info:#cba6f7,pointer:#f5e0dc
+  --color=marker:#a6e3a1,fg+:#cdd6f4,prompt:#cba6f7,hl+:#f38ba8"
+export FZF_CTRL_T_OPTS="--preview 'bat -n --color=always --line-range :300 {}'"
+export FZF_ALT_C_OPTS="--preview 'eza --tree --level=2 --color=always {}'"
+
+# bat as the man pager, with the same theme as Ghostty
+export BAT_THEME="Catppuccin Mocha"
+export MANPAGER="sh -c 'col -bx | bat -l man -p'"
+export MANROFFOPT="-c"
+
+# ---------------------------------------------------------------- aliases
+alias ls='eza --group-directories-first --icons'
+alias ll='eza -l --group-directories-first --icons --git --time-style=relative'
+alias la='eza -la --group-directories-first --icons --git --time-style=relative'
+alias lt='eza --tree --level=2 --icons --group-directories-first'
+alias cat='bat --paging=never'
+alias catp='bat -p --paging=never'
+alias du='dust'
+alias top='btop'
+alias grep='rg'
+alias find='fd'
+alias diff='difft'
+alias lg='lazygit'
+alias tf='tail -f'
+alias reload='exec zsh'
+alias zrc='chezmoi edit ~/.zshrc && chezmoi apply'
+alias dots='chezmoi'
+alias ports='lsof -iTCP -sTCP:LISTEN -P -n'
+alias myip='curl -s https://ifconfig.me; echo'
+alias path='echo $PATH | tr ":" "\n"'
+
+# git
+alias gs='git status -sb'
+alias gd='git diff'
+alias gds='git diff --staged'
+alias gl='git log --oneline --graph --decorate -20'
+alias gp='git push'
+alias gpl='git pull --rebase --autostash'
+alias gco='git checkout'
+alias gb='git branch'
+alias gaa='git add -A'
+alias gcm='git commit -m'
+alias gwip='git add -A && git commit -m "wip" --no-verify'
+
+# flutter / dart via fvm
+alias fl='fvm flutter'
+alias fdart='fvm dart'
+
+# ---------------------------------------------------------------- functions
+# mkcd - make a directory and enter it
+mkcd() { mkdir -p "$1" && cd "$1"; }
+
+# gclone - clone and cd in one step
+gclone() { git clone "$1" && cd "$(basename "$1" .git)"; }
+
+# fkill - fuzzy-pick a process and kill it
+fkill() {
+  local pid
+  pid=$(ps -ef | sed 1d | fzf -m --header='[kill:process]' | awk '{print $2}')
+  [[ -n "$pid" ]] && echo "$pid" | xargs kill -"${1:-9}"
+}
+
+# fbr - fuzzy-pick a git branch (local + remote) and check it out
+fbr() {
+  local branches branch
+  branches=$(git branch --all | grep -v HEAD) &&
+  branch=$(echo "$branches" | fzf -d $((2 + $(wc -l <<< "$branches"))) +m) &&
+  git checkout "$(echo "$branch" | sed 's/.* //;s#remotes/[^/]*/##')"
+}
+
+# repo - fuzzy-jump to any repo under ~/workspace
+repo() {
+  local d
+  d=$(fd --type d --max-depth 1 . "$HOME/workspace" | fzf --preview 'eza --tree --level=2 --color=always {}')
+  [[ -n "$d" ]] && cd "$d"
+}
+
+# extract - one command for every archive format
+extract() {
+  case "$1" in
+    *.tar.bz2|*.tbz2) tar xjf "$1"  ;;
+    *.tar.gz|*.tgz)   tar xzf "$1"  ;;
+    *.tar.xz)         tar xJf "$1"  ;;
+    *.tar)            tar xf  "$1"  ;;
+    *.zip)            unzip   "$1"  ;;
+    *.7z)             7z x    "$1"  ;;
+    *.rar)            unrar x "$1"  ;;
+    *.gz)             gunzip  "$1"  ;;
+    *) echo "extract: unknown format '$1'" ;;
+  esac
+}
+
+# audio - switch the default output device without opening System Settings
+audio() {
+  if [[ -z "$1" ]]; then SwitchAudioSource -a -t output; else SwitchAudioSource -s "$*"; fi
+}
+
+# dev-clean - reclaim the caches that grow back fastest
+dev-clean() {
+  echo "Before: $(df -h /System/Volumes/Data | awk 'NR==2{print $4}') free"
+  rm -rf "$HOME/Library/Caches/Yarn" "$HOME/.npm/_cacache" "$HOME/Library/Caches/go-build" \
+         "$HOME/Library/Developer/Xcode/DerivedData" "$HOME/.gradle/caches" 2>/dev/null
+  brew cleanup -s --prune=all >/dev/null 2>&1
+  echo "After:  $(df -h /System/Volumes/Data | awk 'NR==2{print $4}') free"
+}
+
+# ---------------------------------------------------------------- zsh plugins
+# Order is load-bearing: autosuggestions before syntax-highlighting, both last.
+source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh 2>/dev/null
+ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=#6c7086'
+ZSH_AUTOSUGGEST_STRATEGY=(history completion)
+bindkey '^ ' autosuggest-accept          # Ctrl-Space accepts the ghost text
+
+source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh 2>/dev/null
+
+# word-wise navigation that matches the rest of macOS
+bindkey "^[[1;3C" forward-word
+bindkey "^[[1;3D" backward-word
+bindkey '^[[A' history-search-backward
+bindkey '^[[B' history-search-forward
+
+# ---------------------------------------------------------------- project hooks
 ## [Completion]
 ## Completion scripts setup. Remove the following line to uninstall
-[[ -f /Users/rossi/.dart-cli-completion/zsh-config.zsh ]] && . /Users/rossi/.dart-cli-completion/zsh-config.zsh || true
+[[ -f "$HOME/.dart-cli-completion/zsh-config.zsh" ]] && . "$HOME/.dart-cli-completion/zsh-config.zsh" || true
 ## [/Completion]
 
-export PATH="/Users/rossi/.shorebird/bin:$PATH"
-eval "$(starship init zsh)"
-export PATH="$HOME/.orbstack/bin:$PATH"
+# CrustLogic Android emulator helpers (sim, sim-kill, ...)
+[ -f ~/.crustlogic-sim.zsh ] && source ~/.crustlogic-sim.zsh
