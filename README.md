@@ -32,7 +32,7 @@ keys are never stored in this repo, so generate a fresh key and add it to GitHub
 use the HTTPS apply line instead).
 
 ```sh
-ssh-keygen -t ed25519 -C "nrossi0530@gmail.com"
+ssh-keygen -t ed25519 -C "you@example.com"
 pbcopy < ~/.ssh/id_ed25519.pub   # paste into GitHub > Settings > SSH and GPG keys
 ```
 
