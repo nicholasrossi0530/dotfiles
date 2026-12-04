@@ -24,3 +24,5 @@ Icon
 .env
 .env.*
 *.pem
+
+**/.claude/.cc-writes/
