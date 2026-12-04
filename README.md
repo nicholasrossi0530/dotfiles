@@ -100,10 +100,10 @@ git add -A && git commit -m "update" && git push
 
 ## Secrets
 
-This repo is **private** and, by policy, contains **no secrets**. Two exclusions were made
-when it was set up.
+This repo is public and contains **no secrets**. The one value that is a secret is
+templated, so it never lands here.
 
-**1. VS Code OpenAPI audit token (templated).** `settings.json` contains an
+**VS Code OpenAPI audit token (templated).** `settings.json` contains an
 `openapi.securityAuditToken` for the 42Crunch extension. In the repo it is a chezmoi
 template placeholder, not the real value:
 
@@ -125,13 +125,6 @@ hardening upgrade you can read it from the macOS Keychain instead by changing th
 to `{{ keyring "openapi-audit-token" "vscode" }}` and storing it with
 `security add-generic-password`.
 
-**2. Old employer credentials in `.zshrc` (removed).** The previous `.zshrc` had a large
-commented-out block of dead exports from a former job (nameless.io) containing real-looking
-GitHub tokens, Firebase and Google API keys, LaunchDarkly and Mailgun keys, Recurly keys,
-and a session password. All of it was commented out and inert. It was stripped before the
-file was committed. Only the functional configuration was kept. If any of those credentials
-were ever real, rotate them; they should be considered exposed on the old machine regardless.
-
 If a future config file needs a secret, keep it out of the repo with one of:
 
 1. A local unmanaged sidecar file (`~/.config/zsh/secrets.zsh`) sourced from `.zshrc`.
@@ -141,7 +134,8 @@ If a future config file needs a secret, keep it out of the repo with one of:
 
 ## Notes
 
-- Repo visibility: **private**. Do not make it public without re-auditing every file.
+- Repo visibility: **public** (every file and the history audited 2026-12-04). Re-audit
+  before tracking anything machine-specific, and keep secrets in the options above.
 - The Brewfile is captured with `--global` so it lives at `~/.Brewfile` and is restored with
   `brew bundle --global`.
 - The Ghostty config is managed at `~/.config/ghostty/config`, Ghostty's documented XDG
